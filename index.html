@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071523">
+<title>Calgary Jets Archive | Aviation Photography</title>
+<meta name="description" content="Calgary Jets Archive - Aviation photography from Calgary and around the world.">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div>CANADIAN AVIATION PHOTOGRAPHY</div>
+  <div id="accountStatus">GUEST ACCOUNT</div>
+</header>
+
+<header class="main-header">
+  <a href="#" class="brand" onclick="showPage('home')">
+    <svg class="logo" viewBox="0 0 100 100">
+      <path d="M50 2 L95 25 L95 72 L50 98 L5 72 L5 25Z" fill="#0784c9"/>
+      <path d="M50 10 L87 29 L87 68 L50 90 L13 68 L13 29Z" fill="#071523"/>
+      <path d="M15 56 L45 43 L39 34 L45 32 L57 40 L84 26 L89 32 L64 52 L58 68 L52 68 L53 54 L29 65 L24 61 L46 48Z" fill="#e6b95c"/>
+      <path d="M25 77 H75" stroke="white" stroke-width="2"/>
+    </svg>
+    <span>
+      <strong>CALGARY JETS ARCHIVE</strong>
+      <small>AVIATION PHOTOGRAPHY</small>
+    </span>
+  </a>
+
+  <nav class="navigation">
+    <button onclick="showPage('home')">HOME</button>
+    <button onclick="showPage('database')">PHOTO DATABASE</button>
+    <button onclick="showPage('submit')">SUBMIT PHOTOS</button>
+    <button onclick="showPage('profile')">MY PROFILE</button>
+    <button onclick="showPage('screening')">SCREENERS</button>
+    <button id="accountButton" onclick="openLogin()">LOGIN</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOMEPAGE -->
+
+<section id="home" class="page active">
+
+  <div class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">THE AVIATION PHOTOGRAPHY ARCHIVE</span>
+      <h1>CAPTURING<br>AVIATION HISTORY.</h1>
+      <p>
+        Discover aircraft, airlines, special liveries and aviation
+        photography from Calgary and around the world.
+        Welcome to Calgary Jets Archive.
+      </p>
+
+      <button class="primary-button" onclick="showPage('database')">
+        EXPLORE PHOTOGRAPHS
+      </button>
+
+      <button class="secondary-button" onclick="showPage('submit')">
+        SUBMIT PHOTOGRAPHS
+      </button>
+    </div>
+  </div>
+
+  <div class="statistics">
+    <div><strong id="totalPhotos">0</strong><span>PHOTOGRAPHS</span></div>
+    <div><strong id="totalMembers">0</strong><span>MEMBERS</span></div>
+    <div><strong id="totalAircraft">0</strong><span>AIRCRAFT</span></div>
+    <div><strong>YYC</strong><span>HOME AIRPORT</span></div>
+  </div>
+
+  <div class="content-container">
+    <div class="section-heading">
+      <div>
+        <h2>RECENTLY ACCEPTED PHOTOGRAPHS</h2>
+        <p>Latest additions to our aviation archive.</p>
+      </div>
+      <button onclick="showPage('database')">VIEW DATABASE →</button>
+    </div>
+
+    <div id="recentPhotos" class="photo-grid"></div>
+
+    <div class="welcome-panel">
+      <h2>WELCOME TO CALGARY JETS ARCHIVE</h2>
+      <p>
+        Calgary Jets Archive is an independent aviation photography
+        community dedicated to preserving aviation history through
+        aircraft photography.
+      </p>
+      <p>
+        Browse aircraft photographs, discover new registrations,
+        share your work and build your own aviation photography portfolio.
+      </p>
+      <button class="primary-button" onclick="showPage('submit')">
+        JOIN OUR PHOTOGRAPHY COMMUNITY
+      </button>
+    </div>
+  </div>
+
+</section>
+
+<!-- PHOTO DATABASE -->
+
+<section id="database" class="page">
+
+  <div class="page-banner">
+    <h1>PHOTO DATABASE</h1>
+    <p>Explore the Calgary Jets Archive collection.</p>
+  </div>
+
+  <div class="content-container">
+
+    <div class="search-panel">
+      <label>SEARCH AIRCRAFT DATABASE</label>
+      <input
+        id="databaseSearch"
+        placeholder="Search registration, airline, aircraft..."
+        oninput="renderDatabase()"
+      >
+      <label>FILTER BY AIRPORT</label>
+      <select id="databaseAirport" onchange="renderDatabase()">
+        <option value="">All Airports</option>
+        <option>Calgary International (YYC)</option>
+        <option>Edmonton International (YEG)</option>
+        <option>Vancouver International (YVR)</option>
+        <option>Toronto Pearson (YYZ)</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="section-heading">
+      <h2>ACCEPTED PHOTOGRAPHS</h2>
+      <span id="databaseCount">0 PHOTOS</span>
+    </div>
+
+    <div id="databasePhotos" class="photo-grid"></div>
+
+  </div>
+</section>
+
+<!-- PHOTO SUBMISSION -->
+
+<section id="submit" class="page">
+
+  <div class="page-banner">
+    <h1>SUBMIT YOUR PHOTOGRAPHS</h1>
+    <p>Share your aviation photography with our community.</p>
+  </div>
+
+  <div class="content-container">
+
+    <div class="form-panel">
+      <h2>NEW PHOTO SUBMISSION</h2>
+
+      <p>
+        Submit your aircraft photographs for review by our
+        screening team.
+      </p>
+
+      <div id="submissionNotice"></div>
+
+      <form id="submissionForm">
+
+        <label>PHOTOGRAPH</label>
+        <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" required>
+
+        <label>AIRCRAFT REGISTRATION</label>
+        <input id="registration" placeholder="C-FABC" required>
+
+        <label>AIRLINE / OPERATOR</label>
+        <input id="airline" placeholder="WestJet" required>
+
+        <label>AIRCRAFT TYPE</label>
+        <input id="aircraftType" placeholder="Boeing 737-800" required>
+
+        <label>FLIGHT NUMBER</label>
+        <input id="flightNumber" placeholder="WS123">
+
+        <label>PHOTOGRAPHY AIRPORT</label>
+        <select id="airport" required>
+          <option value="">Select Airport</option>
+          <option>Calgary International (YYC)</option>
+          <option>Edmonton International (YEG)</option>
+          <option>Vancouver International (YVR)</option>
+          <option>Toronto Pearson (YYZ)</option>
+          <option>Other</option>
+        </select>
+
+        <label>PHOTOGRAPHY DATE</label>
+        <input type="date" id="photoDate">
+
+        <label>PHOTOGRAPHER NOTES</label>
+        <textarea id="photoNotes" rows="4"></textarea>
+
+        <div class="information-box">
+          All submitted photographs must be your own work
+          or submitted with permission from the photographer.
+          Photographs are subject to screening before publication.
+        </div>
+
+        <button type="submit" class="primary-button">
+          SUBMIT FOR SCREENING
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- MEMBER PROFILE -->
+
+<section id="profile" class="page">
+
+  <div class="page-banner">
+    <h1>MY PHOTOGRAPHER PROFILE</h1>
+    <p>Your photography portfolio and account.</p>
+  </div>
+
+  <div class="content-container">
+    <div id="profileContent"></div>
+  </div>
+
+</section>
+
+<!-- SCREENER CENTRE -->
+
+<section id="screening" class="page">
+
+  <div class="page-banner">
+    <h1>SCREENER CENTRE</h1>
+    <p>Calgary Jets Archive photograph screening department.</p>
+  </div>
+
+  <div class="content-container">
+
+    <div id="screenerLogin">
+      <div class="form-panel">
+        <h2>RESTRICTED ACCESS</h2>
+        <p>Authorized screeners only.</p>
+        <button class="primary-button" onclick="openLogin()">
+          SCREENER LOGIN
+        </button>
+      </div>
+    </div>
+
+    <div id="screenerDashboard" class="hidden">
+
+      <div class="statistics">
+        <div><strong id="pendingCount">0</strong><span>PENDING</span></div>
+        <div><strong id="acceptedCount">0</strong><span>ACCEPTED</span></div>
+        <div><strong id="rejectedCount">0</strong><span>REJECTED</span></div>
+        <div><strong id="reviewCount">0</strong><span>REVIEWED</span></div>
+      </div>
+
+      <div class="form-panel">
+        <h2>PENDING PHOTOGRAPHS</h2>
+        <div id="pendingPhotos"></div>
+      </div>
+
+      <div class="form-panel">
+        <h2>RECENT SCREENING DECISIONS</h2>
+        <div id="screenedPhotos"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- INDIVIDUAL PHOTO PAGE -->
+
+<section id="photoDetail" class="page">
+
+  <div class="page-banner">
+    <h1>PHOTOGRAPH DETAILS</h1>
+    <p>Calgary Jets Archive aircraft record.</p>
+  </div>
+
+  <div class="content-container">
+    <div id="photoDetails"></div>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="content-container">
+    <h2>CALGARY JETS ARCHIVE</h2>
+    <p>Independent Aviation Photography Archive</p>
+    <p>Calgary, Alberta, Canada</p>
+    <p>© 2026 Calgary Jets Archive</p>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div id="loginModal" class="modal">
+
+  <div class="modal-content">
+
+    <button class="close-button" onclick="closeLogin()">✕</button>
+
+    <h2>MEMBER LOGIN</h2>
+
+    <div id="loginMessage"></div>
+
+    <div id="loginForm">
+
+      <label>EMAIL ADDRESS</label>
+      <input id="loginEmail" type="email">
+
+      <label>PASSWORD</label>
+      <input id="loginPassword" type="password">
+
+      <button class="primary-button" onclick="login()">
+        SIGN IN
+      </button>
+
+      <p>
+        Don't have an account?
+        <a href="#" onclick="toggleRegister()">Register here</a>
+      </p>
+
+    </div>
+
+    <div id="registerForm" class="hidden">
+
+      <label>DISPLAY NAME</label>
+      <input id="registerName">
+
+      <label>EMAIL ADDRESS</label>
+      <input id="registerEmail" type="email">
+
+      <label>PASSWORD</label>
+      <input id="registerPassword" type="password">
+
+      <button class="primary-button" onclick="register()">
+        CREATE ACCOUNT
+      </button>
+
+      <p><a href="#" onclick="toggleRegister()">Back to login</a></p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
