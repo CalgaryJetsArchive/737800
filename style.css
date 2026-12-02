@@ -1,0 +1,350 @@
+
+/* =====================================
+   CALGARY JETS ARCHIVE
+   MAIN WEBSITE STYLESHEET
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #071523;
+  --navy-light: #102a40;
+  --blue: #087fc2;
+  --blue-light: #4daee8;
+  --gold: #e6b95c;
+  --white: #ffffff;
+  --background: #f1f4f7;
+  --text: #192b3b;
+  --muted: #778694;
+  --border: #dce3e9;
+  --green: #188653;
+  --red: #c84444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* TOP BAR */
+
+.topbar {
+  min-height: 34px;
+  background: #040d16;
+  color: #aebdca;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px max(calc((100% - 1250px) / 2), 20px);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* HEADER */
+
+.main-header {
+  background: var(--navy);
+  border-bottom: 4px solid var(--blue);
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+}
+
+.brand strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.brand small {
+  display: block;
+  color: var(--blue-light);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+
+.main-header {
+  padding: 17px max(calc((100% - 1250px) / 2), 20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.navigation button {
+  border: none;
+  background: transparent;
+  color: #d3e0e9;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 12px 13px;
+  border-radius: 3px;
+}
+
+.navigation button:hover {
+  background: #183750;
+  color: white;
+}
+
+#accountButton {
+  background: var(--blue);
+  color: white;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 430px;
+  background:
+    linear-gradient(90deg, rgba(4,16,28,.97), rgba(4,16,28,.45)),
+    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1800')
+    center 50% / cover;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.hero-content {
+  width: 1250px;
+  max-width: 100%;
+  padding: 65px 25px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: #74c8f4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 62px;
+  line-height: .98;
+  margin: 17px 0;
+  font-weight: 800;
+}
+
+.hero p {
+  max-width: 550px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #d0dce5;
+  margin-bottom: 25px;
+}
+
+/* BUTTONS */
+
+.primary-button,
+.secondary-button {
+  border: none;
+  padding: 13px 19px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 3px;
+  margin: 4px;
+}
+
+.primary-button {
+  background: var(--blue);
+  color: white;
+}
+
+.secondary-button {
+  background: transparent;
+  border: 1px solid #a5b6c3;
+  color: white;
+}
+
+.primary-button:hover {
+  background: #0698e5;
+}
+
+/* STATISTICS */
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  max-width: 1250px;
+  margin: auto;
+  box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.statistics > div {
+  text-align: center;
+  padding: 20px 10px;
+  border-right: 1px solid var(--border);
+}
+
+.statistics > div:last-child {
+  border-right: none;
+}
+
+.statistics strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  color: var(--navy);
+}
+
+.statistics span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+/* CONTENT */
+
+.content-container {
+  max-width: 1250px;
+  padding: 30px 20px;
+  margin: auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2,
+.welcome-panel h2,
+.form-panel h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.section-heading p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.section-heading button {
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* PHOTO GRID */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.photo-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: .2s;
+  cursor: pointer;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 20px rgba(0,0,0,.1);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+}
+
+.photo-info {
+  padding: 13px;
+}
+
+.photo-info h3 {
+  color: var(--navy);
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.photo-info p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 5px 0;
+}
+
+.photo-meta {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.tag {
+  background: #e4f2fb;
+  color: #0875ae;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 4px 7px;
+  border-radius: 3px;
+}
