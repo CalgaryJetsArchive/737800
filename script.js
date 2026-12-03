@@ -511,17 +511,17 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Maximum image size: 2 MB for local testing.
-        if (file.size > 2 * 1024 * 1024) {
+       // Maximum image size: 50 MB.
+if (file.size > 50 * 1024 * 1024) {
 
-            alert("Your photograph must be smaller than 2 MB in this testing version.");
+    alert("Your photograph must be smaller than 50 MB.");
 
-            photoInput.value = "";
+    photoInput.value = "";
 
-            selectedPhotoImage = null;
+    selectedPhotoImage = null;
 
-            return;
-        }
+    return;
+}
 
         const reader = new FileReader();
 
