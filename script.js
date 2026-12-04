@@ -186,10 +186,11 @@ document.addEventListener(
     initializeWebsite
 );
 
+
 /* ==========================================
    CALGARY JETS ARCHIVE
    JAVASCRIPT - CHUNK 2
-   MEMBER REGISTRATION & LOGIN
+   SUPABASE MEMBER REGISTRATION & LOGIN
 ========================================== */
 
 // ------------------------------------------
@@ -197,20 +198,16 @@ document.addEventListener(
 // ------------------------------------------
 
 function openLogin() {
-
     const modal = document.getElementById("loginModal");
-
     if (!modal) return;
 
     modal.classList.add("open");
 
     const message = document.getElementById("loginMessage");
-
     if (message) message.innerHTML = "";
 
-    document.getElementById("loginForm").classList.remove("hidden");
-
-    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("loginForm")?.classList.remove("hidden");
+    document.getElementById("registerForm")?.classList.add("hidden");
 }
 
 
@@ -219,13 +216,8 @@ function openLogin() {
 // ------------------------------------------
 
 function closeLogin() {
-
     const modal = document.getElementById("loginModal");
-
-    if (modal) {
-        modal.classList.remove("open");
-    }
-
+    if (modal) modal.classList.remove("open");
 }
 
 
@@ -234,29 +226,16 @@ function closeLogin() {
 // ------------------------------------------
 
 function toggleRegister() {
-
     const loginForm = document.getElementById("loginForm");
-
     const registerForm = document.getElementById("registerForm");
-
     const message = document.getElementById("loginMessage");
+
+    if (!loginForm || !registerForm) return;
 
     if (message) message.innerHTML = "";
 
-    if (loginForm.classList.contains("hidden")) {
-
-        loginForm.classList.remove("hidden");
-
-        registerForm.classList.add("hidden");
-
-    } else {
-
-        loginForm.classList.add("hidden");
-
-        registerForm.classList.remove("hidden");
-
-    }
-
+    loginForm.classList.toggle("hidden");
+    registerForm.classList.toggle("hidden");
 }
 
 
@@ -264,105 +243,68 @@ function toggleRegister() {
 // REGISTER NEW MEMBER
 // ------------------------------------------
 
-function register() {
-
-    const name = document.getElementById("registerName").value.trim();
-
-    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
-
-    const password = document.getElementById("registerPassword").value;
-
-    const message = document.getElementById("loginMessage");
+async function register() {
+    const name = document.getElementById("registerName")?.value.trim();
+    const email = document.getElementById("registerEmail")?.value.trim().toLowerCase();
+    const password = document.getElementById("registerPassword")?.value;
 
     if (!name || !email || !password) {
-
-        showNotice(
-            "loginMessage",
-            "Please complete all registration fields.",
-            "error"
-        );
-
+        showNotice("loginMessage", "Please complete all registration fields.", "error");
         return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-
-        showNotice(
-            "loginMessage",
-            "Please enter a valid email address.",
-            "error"
-        );
-
+        showNotice("loginMessage", "Please enter a valid email address.", "error");
         return;
     }
 
     if (password.length < 8) {
-
-        showNotice(
-            "loginMessage",
-            "Your password must contain at least 8 characters.",
-            "error"
-        );
-
+        showNotice("loginMessage", "Your password must contain at least 8 characters.", "error");
         return;
     }
 
-    const existingUser = users.find(
-        user => user.email === email
-    );
-
-    if (existingUser) {
-
-        showNotice(
-            "loginMessage",
-            "An account with this email already exists.",
-            "error"
-        );
-
+    if (!window.cjaSupabase) {
+        showNotice("loginMessage", "Supabase is not connected. Please try again later.", "error");
         return;
     }
 
-    const newUser = {
-
-        id: generateID(),
-
-        displayName: name,
-
+    const { data, error } = await window.cjaSupabase.auth.signUp({
         email: email,
-
         password: password,
+        options: {
+            data: {
+                display_name: name
+            }
+        }
+    });
 
-        role: "member",
+    if (error) {
+        showNotice("loginMessage", error.message, "error");
+        return;
+    }
 
-        joined: new Date().toISOString(),
-
-        submissions: 0
-
-    };
-
-    users.push(newUser);
-
-    saveUsers();
+    if (!data.session) {
+        showNotice(
+            "loginMessage",
+            "Account created! Please check your email to confirm your account.",
+            "success"
+        );
+        return;
+    }
 
     currentUser = {
-        id: newUser.id,
-        displayName: newUser.displayName,
-        email: newUser.email,
-        role: newUser.role
+        id: data.user.id,
+        displayName: name,
+        email: data.user.email,
+        role: "member"
     };
 
-    saveCurrentUser();
-
     updateAccountDisplay();
-
     updateStatistics();
-
     closeLogin();
 
     alert("Welcome to Calgary Jets Archive, " + name + "!");
-
     showPage("profile");
-
 }
 
 
@@ -370,59 +312,43 @@ function register() {
 // MEMBER LOGIN
 // ------------------------------------------
 
-function login() {
-
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-
-    const password = document.getElementById("loginPassword").value;
+async function login() {
+    const email = document.getElementById("loginEmail")?.value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword")?.value;
 
     if (!email || !password) {
-
-        showNotice(
-            "loginMessage",
-            "Please enter your email and password.",
-            "error"
-        );
-
+        showNotice("loginMessage", "Please enter your email and password.", "error");
         return;
     }
 
-    const user = users.find(
-        user =>
-            user.email === email &&
-            user.password === password
-    );
+    if (!window.cjaSupabase) {
+        showNotice("loginMessage", "Supabase is not connected.", "error");
+        return;
+    }
 
-    if (!user) {
+    const { data, error } = await window.cjaSupabase.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
 
-        showNotice(
-            "loginMessage",
-            "Incorrect email or password.",
-            "error"
-        );
-
+    if (error) {
+        showNotice("loginMessage", "Incorrect email or password.", "error");
         return;
     }
 
     currentUser = {
-        id: user.id,
-        displayName: user.displayName,
-        email: user.email,
-        role: user.role
+        id: data.user.id,
+        displayName: data.user.user_metadata.display_name || data.user.email,
+        email: data.user.email,
+        role: "member"
     };
 
-    saveCurrentUser();
-
     updateAccountDisplay();
-
     updateStatistics();
-
     closeLogin();
 
-    alert("Welcome back, " + user.displayName + "!");
-
+    alert("Welcome back, " + currentUser.displayName + "!");
     showPage("profile");
-
 }
 
 
@@ -430,26 +356,24 @@ function login() {
 // MEMBER LOGOUT
 // ------------------------------------------
 
-function logout() {
-
-    const confirmLogout = confirm(
-        "Are you sure you want to log out?"
-    );
-
+async function logout() {
+    const confirmLogout = confirm("Are you sure you want to log out?");
     if (!confirmLogout) return;
+
+    const { error } = await window.cjaSupabase.auth.signOut();
+
+    if (error) {
+        alert("Logout failed: " + error.message);
+        return;
+    }
 
     currentUser = null;
 
-    saveCurrentUser();
-
     updateAccountDisplay();
-
     closeLogin();
-
     showPage("home");
 
     alert("You have successfully logged out.");
-
 }
 
 
@@ -458,14 +382,46 @@ function logout() {
 // ------------------------------------------
 
 function getCurrentMember() {
-
     if (!currentUser) return null;
 
-    return users.find(
-        user => user.id === currentUser.id
-    ) || null;
-
+    return {
+        id: currentUser.id,
+        displayName: currentUser.displayName,
+        email: currentUser.email,
+        role: currentUser.role
+    };
 }
+
+
+// ------------------------------------------
+// RESTORE LOGIN WHEN PAGE LOADS
+// ------------------------------------------
+
+async function restoreSupabaseSession() {
+    if (!window.cjaSupabase) return;
+
+    const { data, error } = await window.cjaSupabase.auth.getSession();
+
+    if (error) {
+        console.error("Session error:", error.message);
+        return;
+    }
+
+    const user = data.session?.user;
+
+    currentUser = user ? {
+        id: user.id,
+        displayName: user.user_metadata.display_name || user.email,
+        email: user.email,
+        role: "member"
+    } : null;
+
+    updateAccountDisplay();
+}
+
+// Run after the page loads
+document.addEventListener("DOMContentLoaded", restoreSupabaseSession);
+
 
 /* ==========================================
    CALGARY JETS ARCHIVE
