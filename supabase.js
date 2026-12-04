@@ -1,11 +1,10 @@
 
-// Calgary Jets Archive - Supabase Connection
+/* Calgary Jets Archive - Supabase Connection */
 
 const SUPABASE_URL = "https://hguntslczkotyrbfmbgz.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_S7_BfMnpeXuCuPqIWYTv2Q_rt1gOHTf";
 
-// Create Supabase connection
 if (!window.supabase) {
     console.error("Supabase library failed to load.");
 } else {
